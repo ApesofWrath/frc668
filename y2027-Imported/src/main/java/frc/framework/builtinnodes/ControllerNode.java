@@ -47,9 +47,6 @@ public class ControllerNode implements Node {
 			state.setButtonState(ControllerState.Button.L1, xbox.getLeftBumperButton());
 			state.setButtonState(ControllerState.Button.R1, xbox.getRightBumperButton());
 			
-			//state.setButtonState(ControllerState.Button.L2, xbox.getLeftTriggerAxis() > 0.5);
-			//state.setButtonState(ControllerState.Button.R2, xbox.getRightTriggerAxis() > 0.5);
-
 			state.setButtonState(ControllerState.Button.L2, xbox.getAxis(Axis.LEFT_TRIGGER) > 0.5);
 			state.setButtonState(ControllerState.Button.R2, xbox.getAxis(Axis.RIGHT_TRIGGER) > 0.5);
 			
