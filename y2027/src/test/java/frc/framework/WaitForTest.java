@@ -4,7 +4,7 @@ import frc.framework.commonrobot.RobotInformation;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static edu.wpi.first.units.Units.Seconds;
+import static org.wpilib.units.Units.Seconds;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class WaitForTest extends RobotTest {

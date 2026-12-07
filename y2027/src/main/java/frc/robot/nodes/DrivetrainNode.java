@@ -1,15 +1,15 @@
 package frc.robot.nodes;
 
 
-import static edu.wpi.first.units.Units.InchesPerSecond;
-import static edu.wpi.first.units.Units.MetersPerSecond;
-import static edu.wpi.first.units.Units.RadiansPerSecond;
-import static edu.wpi.first.units.Units.RotationsPerSecond;
+import static org.wpilib.units.Units.InchesPerSecond;
+import static org.wpilib.units.Units.MetersPerSecond;
+import static org.wpilib.units.Units.RadiansPerSecond;
+import static org.wpilib.units.Units.RotationsPerSecond;
 
 import com.ctre.phoenix6.swerve.SwerveRequest;
 
-import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.kinematics.ChassisSpeeds;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.math.kinematics.ChassisVelocities;
 import frc.framework.nodes.Node;
 import frc.framework.nodes.NodeInformation;
 import frc.framework.nodes.NodeUpdateHelper;
@@ -19,9 +19,9 @@ import frc.robot.TunerConstants.TunerSwerveDrivetrain;
 
 
 public class DrivetrainNode implements Node {
-	public static ValueIdentifier<ChassisSpeeds> WANTED_SPEEDS = ValueIdentifier.get(
+	public static ValueIdentifier<ChassisVelocities> WANTED_SPEEDS = ValueIdentifier.get(
 		"/drivetrain/wanted_speed",
-		ChassisSpeeds.class
+		ChassisVelocities.class
 	);
 	
 	private final TunerSwerveDrivetrain drivetrain = new TunerSwerveDrivetrain(
@@ -32,7 +32,7 @@ public class DrivetrainNode implements Node {
 		TunerConstants.BackRight
 	);
 	
-	private final SwerveRequest.ApplyRobotSpeeds speeds = new SwerveRequest.ApplyRobotSpeeds();
+	private final SwerveRequest.ApplyRobotVelocity velocities = new SwerveRequest.ApplyRobotVelocity();
 	
 	@Override
 	public void configure(NodeInformation information) {
@@ -41,20 +41,20 @@ public class DrivetrainNode implements Node {
 	
 	@Override
 	public void update(NodeUpdateHelper update) {
-		ChassisSpeeds desiredSpeeds = update.getValue(WANTED_SPEEDS).orDefault(new ChassisSpeeds());  // not moving is a safe default
+		ChassisVelocities desiredSpeeds = update.getValue(WANTED_SPEEDS).orDefault(new ChassisVelocities());  // not moving is a safe default
 		
 		double velocityEpsilon = InchesPerSecond.of(1).in(MetersPerSecond);
 		double rotationalEpsilon = RotationsPerSecond.of(0.1).in(RadiansPerSecond);
 		
-		if (MathUtil.isNear(desiredSpeeds.vxMetersPerSecond, 0, velocityEpsilon) && MathUtil.isNear(
-			desiredSpeeds.vyMetersPerSecond,
+		if (MathUtil.isNear(desiredSpeeds.vx, 0, velocityEpsilon) && MathUtil.isNear(
+			desiredSpeeds.vy,
 			0,
 			velocityEpsilon
-		) && MathUtil.isNear(desiredSpeeds.omegaRadiansPerSecond, 0, rotationalEpsilon)) {
-			speeds.Speeds = new ChassisSpeeds();
+		) && MathUtil.isNear(desiredSpeeds.omega, 0, rotationalEpsilon)) {
+			velocities.Velocity = new ChassisVelocities();
 		} else {
-			speeds.Speeds = desiredSpeeds;
+			velocities.Velocity = desiredSpeeds;
 		}
-		drivetrain.setControl(speeds);
+		drivetrain.setControl(velocities);
 	}
 }

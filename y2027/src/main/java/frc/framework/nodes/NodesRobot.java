@@ -1,6 +1,6 @@
 package frc.framework.nodes;
 
-import edu.wpi.first.wpilibj.TimedRobot;
+import org.wpilib.framework.TimedRobot;
 import frc.framework.OpMode;
 import frc.framework.RobotMaker;
 import frc.framework.builtinnodes.HALRobotInformationNode;
@@ -75,13 +75,13 @@ public class NodesRobot extends TimedRobot {
 	}
 	
 	@Override
-	public void testInit() {
-		super.testInit();
+	public void utilityInit() {
+		super.utilityInit();
 		maybeConfigure();
 	}
 	
 	@Override
-	public void testPeriodic() {
+	public void utilityPeriodic() {
 		update(OpMode.Test);
 	}
 	
