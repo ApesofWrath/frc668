@@ -15,7 +15,7 @@ import static org.wpilib.units.Units.*;
  * Handles the conversion of controller input to desired chassis speeds
  */
 public class HumanDriveNode implements Node {
-
+	
 	@Override
 	public void configure(NodeInformation information) {
 		information.receivesInput(UserInputInformation.CONTROLLER_INPUT);
@@ -25,7 +25,7 @@ public class HumanDriveNode implements Node {
 	@Override
 	public void update(NodeUpdateHelper update) {
 		ControllerState controllerState = update.getValue(UserInputInformation.CONTROLLER_INPUT).orNull();
-
+		
 		if (controllerState == null) {
 			return;
 		}

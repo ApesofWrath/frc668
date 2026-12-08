@@ -74,17 +74,6 @@ public class NodesRobot extends TimedRobot {
 		update(OpMode.Teleop);
 	}
 	
-	@Override
-	public void utilityInit() {
-		super.utilityInit();
-		maybeConfigure();
-	}
-	
-	@Override
-	public void utilityPeriodic() {
-		update(OpMode.Test);
-	}
-	
 	/**
 	 * Tick a robot
 	 *
@@ -95,5 +84,16 @@ public class NodesRobot extends TimedRobot {
 		robotInformationNode.opMode = mode;
 		nodesManager.update(new Date().getTime());
 		nodesManager.publishValuesToNetworkTables();
+	}
+	
+	@Override
+	public void utilityInit() {
+		super.utilityInit();
+		maybeConfigure();
+	}
+	
+	@Override
+	public void utilityPeriodic() {
+		update(OpMode.Test);
 	}
 }
