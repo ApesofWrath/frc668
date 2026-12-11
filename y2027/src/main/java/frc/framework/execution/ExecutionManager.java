@@ -1,6 +1,6 @@
 package frc.framework.execution;
 
-import edu.wpi.first.networktables.NetworkTableInstance;
+import org.wpilib.networktables.NetworkTableInstance;
 import frc.framework.commonrobot.RobotInformation;
 import frc.framework.nodes.Node;
 import frc.framework.nodes.NodeInformation;

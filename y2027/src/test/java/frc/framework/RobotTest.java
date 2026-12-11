@@ -1,6 +1,6 @@
 package frc.framework;
 
-import edu.wpi.first.units.measure.Time;
+import org.wpilib.units.measure.Time;
 import frc.framework.execution.TimestampedValue;
 import frc.framework.nodes.Node;
 import frc.framework.nodes.NodesManager;
@@ -9,7 +9,7 @@ import frc.framework.nodes.ValueIdentifier;
 
 import java.util.function.Supplier;
 
-import static edu.wpi.first.units.Units.Milliseconds;
+import static org.wpilib.units.Units.Milliseconds;
 
 /**
  * A helper class for writing robot tests
